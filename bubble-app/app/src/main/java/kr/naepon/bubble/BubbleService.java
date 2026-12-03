@@ -100,6 +100,16 @@ public class BubbleService extends Service {
         lp.x = dp(8);
         lp.y = dp(160);
         h.postDelayed(tick, 1000);
+        watchdog = new Watchdog(this);   // v0.6: 폰 프로그램 감시(안전망)
+        watchdog.start();
+    }
+
+    private Watchdog watchdog;
+
+    @Override
+    public void onDestroy() {
+        if (watchdog != null) watchdog.quit();
+        super.onDestroy();
     }
 
     // 1초마다: 시간이 다 된 얼굴은 내린다
