@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">내폰에세희 말풍선</string>
+    <string name="kakao_reader_label">내폰에세희 카톡 읽기</string>
+    <string name="kakao_reader_desc">카톡 대화방이 화면에 떠 있을 때 보이는 글을 읽어 보스의 내폰에세희 보관함에 적습니다. 보스가 보낸 톡도 비서들이 찾아볼 수 있게 하려는 것입니다. 입력 중인 글은 읽지 않고, 카톡 말고 다른 앱은 보지 않습니다.</string>
 </resources>
