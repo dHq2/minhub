@@ -1,6 +1,7 @@
 package kr.naepon.bubble;
 
-// 내폰에세희 말풍선 v0.2 (2026-12-03, 미구엘)
+// 내폰에세희 말풍선 v0.3 (2026-12-03, 미구엘)
+// v0.3: 고정 서명 열쇠(기능 변화 없음) — 이후 업데이트가 지우지 않고 덮어써진다.
 // v0.2: 빠른 글자 넣기 — -a kr.naepon.bubble.CLIP --es b64 <UTF-8 base64> --es nonce N
 //       클립보드에 넣고 바깥 앱 폴더 files/clip.ok 에 nonce 를 쓴다. 폰 프로그램이 그걸 보고 붙여넣는다(termux-clipboard-set 23초 → 1초대).
 // 폰 프로그램이 Shizuku 셸로 이렇게 부른다:
