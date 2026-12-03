@@ -1,6 +1,8 @@
 package kr.naepon.bubble;
 
-// 내폰에세희 말풍선 v0.1 (2026-12-03, 미구엘)
+// 내폰에세희 말풍선 v0.2 (2026-12-03, 미구엘)
+// v0.2: 빠른 글자 넣기 — -a kr.naepon.bubble.CLIP --es b64 <UTF-8 base64> --es nonce N
+//       클립보드에 넣고 바깥 앱 폴더 files/clip.ok 에 nonce 를 쓴다. 폰 프로그램이 그걸 보고 붙여넣는다(termux-clipboard-set 23초 → 1초대).
 // 폰 프로그램이 Shizuku 셸로 이렇게 부른다:
 //   am start-foreground-service -n kr.naepon.bubble/.BubbleService -a kr.naepon.bubble.SHOW --es who 세라 --es what "화면 누르는 중" --es mode screen --ei ttl 60
 //   -a kr.naepon.bubble.HIDE --es who 세라   /   -a kr.naepon.bubble.CLEAR
@@ -12,6 +14,8 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.Service;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.graphics.Color;
@@ -24,6 +28,7 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.Base64;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -47,6 +52,7 @@ public class BubbleService extends Service {
     static final String ACT_SHOW = "kr.naepon.bubble.SHOW";
     static final String ACT_HIDE = "kr.naepon.bubble.HIDE";
     static final String ACT_CLEAR = "kr.naepon.bubble.CLEAR";
+    static final String ACT_CLIP = "kr.naepon.bubble.CLIP";
     static final String CH = "bubble";
 
     static class Item {
@@ -128,6 +134,9 @@ public class BubbleService extends Service {
                 if (i != null) box.removeView(i.root);
                 refreshWindow();
                 break;
+            case ACT_CLIP:
+                clip(nz(in.getStringExtra("b64"), ""), nz(in.getStringExtra("nonce"), ""));
+                break;
             case ACT_CLEAR:
                 items.clear();
                 box.removeAllViews();
@@ -137,6 +146,22 @@ public class BubbleService extends Service {
                 break;
         }
         return START_STICKY;
+    }
+
+    private void clip(String b64, String nonce) {
+        try {
+            String text = new String(Base64.decode(b64, Base64.DEFAULT), "UTF-8");
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("naepon", text));
+            File dir = getExternalFilesDir(null);
+            if (dir != null) {
+                FileWriter w = new FileWriter(new File(dir, "clip.ok"), false);
+                w.write(nonce);
+                w.close();
+            }
+        } catch (Exception e) {
+            // 실패하면 clip.ok 를 안 쓴다 → 폰 프로그램이 예전 방식으로 넣는다
+        }
     }
 
     private static String nz(String s, String d) {

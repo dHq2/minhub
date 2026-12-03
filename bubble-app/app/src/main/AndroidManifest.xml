@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 내폰에세희 말풍선 v0.1: 누가 폰을 쓰는 중인지 화면 위 동그란 얼굴로 보여 주고, 눌러서 멈춰/계속을 고른다. -->
+<!-- 내폰에세희 말풍선 v0.2(빠른 글자 넣기 추가): 누가 폰을 쓰는 중인지 화면 위 동그란 얼굴로 보여 주고, 눌러서 멈춰/계속을 고른다. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
