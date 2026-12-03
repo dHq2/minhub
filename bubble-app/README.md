@@ -14,8 +14,9 @@ am start-foreground-service -n kr.naepon.bubble/.BubbleService -a kr.naepon.bubb
 ```
 
 ## 빌드
-작업 공간에선 안드로이드 빌드 도구를 못 받아서 깃허브 Actions 로 만든다. 빌드 설정: 저장소의 .github/workflows/naepon-bubble.yml (bubble-app 폴더가 바뀔 때만 돈다).
+작업 공간에선 안드로이드 빌드 도구를 못 받아서 깃허브 Actions 로 만든다. 빌드 설정은 github-actions/build.yml 에 있다 — 저장소에 올릴 때 .github/workflows/build.yml 자리로 옮긴다(PC 폴더엔 원격 도구로 점(.) 폴더를 못 써서 이렇게 둠).
 보스 깃허브에 비공개 저장소 하나 → 이 폴더 올리기 → Actions 가 app-debug.apk 를 만든다 → 폰에 설치 → 앱 한 번 열어 「다른 앱 위에 표시」 허용.
 
 ## 변경 기록
+- v0.4 (2026-12-03 16:50): 정과장 얼굴(face_jung) 추가 — 글쓴이에 「정과장」이 들어가면 그 얼굴.
 - v0.1 (2026-12-03): 첫 판. 얼굴 셋(세라·미구엘·세희, 클로드 공용 열쇠는 미구엘 얼굴), 빨강/파랑 테두리, 멈춰/계속, 끌기, 자동 사라짐.

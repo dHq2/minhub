@@ -173,6 +173,7 @@ public class BubbleService extends Service {
         if (who.contains("세라")) return R.drawable.face_sera;
         if (who.contains("미구엘") || who.contains("클로드")) return R.drawable.face_miguel;
         if (who.contains("세희")) return R.drawable.face_sehee;
+        if (who.contains("정과장")) return R.drawable.face_jung;
         return R.drawable.face_sera;
     }
 
