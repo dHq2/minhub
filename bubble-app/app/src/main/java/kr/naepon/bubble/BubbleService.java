@@ -106,12 +106,6 @@ public class BubbleService extends Service {
 
     private Watchdog watchdog;
 
-    @Override
-    public void onDestroy() {
-        if (watchdog != null) watchdog.quit();
-        super.onDestroy();
-    }
-
     // 1초마다: 시간이 다 된 얼굴은 내린다
     private final Runnable tick = new Runnable() {
         @Override
@@ -339,6 +333,7 @@ public class BubbleService extends Service {
 
     @Override
     public void onDestroy() {
+        if (watchdog != null) watchdog.quit();
         h.removeCallbacksAndMessages(null);
         if (added) {
             try {
