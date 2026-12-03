@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 내폰에세희 말풍선 v0.1: 누가 폰을 쓰는 중인지 화면 위 동그란 얼굴로 보여 주고, 눌러서 멈춰/계속을 고른다. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:label="@string/app_name" android:icon="@drawable/face_sera" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- 폰 프로그램(Shizuku 셸)이 am start-foreground-service 로 부른다 -->
+        <service android:name=".BubbleService" android:exported="true"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="AI 비서가 폰을 쓰는 중임을 화면 위에 표시" />
+        </service>
+    </application>
+</manifest>

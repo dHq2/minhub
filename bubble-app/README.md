@@ -1,0 +1,21 @@
+# 내폰에세희 말풍선 v0.1 (2026-12-03, 미구엘)
+
+누가 폰을 쓰는 중인지 화면 위에 동그란 얼굴로 보여 주는 작은 앱. 보스 요청(12-03 10:31).
+
+- 빨간 테두리: 화면을 쓰는 중(누르기·입력·앱 열기) — 보스는 잠깐 폰을 놓아 두기
+- 파란 테두리: 뒤에서 일하는 중(문자·카톡 찾기, 파일) — 보스는 폰 써도 됨
+- 얼굴을 누르면 [멈춰] [계속]. 고른 것은 앱 폴더 files/answers.txt 에 쌓이고, 폰 프로그램이 읽어 교환대·작업대에 알린다(폰 프로그램 쪽 연결은 다음 판).
+- 끌어서 옮길 수 있고, 60초 동안 소식이 없으면 저절로 사라진다.
+
+## 부르는 법 (폰 프로그램 → Shizuku 셸)
+```
+am start-foreground-service -n kr.naepon.bubble/.BubbleService -a kr.naepon.bubble.SHOW --es who 세라 --es what "화면 누르는 중" --es mode screen --ei ttl 60
+am start-foreground-service -n kr.naepon.bubble/.BubbleService -a kr.naepon.bubble.HIDE --es who 세라
+```
+
+## 빌드
+작업 공간에선 안드로이드 빌드 도구를 못 받아서 깃허브 Actions 로 만든다. 빌드 설정: 저장소의 .github/workflows/naepon-bubble.yml (bubble-app 폴더가 바뀔 때만 돈다).
+보스 깃허브에 비공개 저장소 하나 → 이 폴더 올리기 → Actions 가 app-debug.apk 를 만든다 → 폰에 설치 → 앱 한 번 열어 「다른 앱 위에 표시」 허용.
+
+## 변경 기록
+- v0.1 (2026-12-03): 첫 판. 얼굴 셋(세라·미구엘·세희, 클로드 공용 열쇠는 미구엘 얼굴), 빨강/파랑 테두리, 멈춰/계속, 끌기, 자동 사라짐.

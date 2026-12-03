@@ -1,0 +1,29 @@
+# 내폰에세희 말풍선 앱 빌드 v0.1 — bubble-app 폴더가 바뀔 때만 돈다(다른 앱은 안 건드림).
+# 결과: Actions 실행 화면 아래 Artifacts 의 naepon-bubble-apk (안에 app-debug.apk)
+name: naepon-bubble
+on:
+  push:
+    paths:
+      - 'bubble-app/**'
+      - '.github/workflows/naepon-bubble.yml'
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bubble-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naepon-bubble-apk
+          path: bubble-app/app/build/outputs/apk/debug/*.apk
