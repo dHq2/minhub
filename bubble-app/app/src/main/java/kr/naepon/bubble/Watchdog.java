@@ -73,7 +73,7 @@ class Watchdog implements Runnable {
             i.setAction("com.termux.RUN_COMMAND");
             i.putExtra("com.termux.RUN_COMMAND_PATH", "/data/data/com.termux/files/usr/bin/bash");
             i.putExtra("com.termux.RUN_COMMAND_ARGUMENTS", new String[]{"-c",
-                    "pkill -f naepon-sehee/agent.py; termux-wake-lock; nohup python ~/.naepon-sehee/agent.py >/dev/null 2>&1 &"});
+                    "pkill -f '[n]aepon-sehee/agent.py'; termux-wake-lock; A=$HOME/.naepon-sehee/agent; nohup python ${A}.py >/dev/null 2>&1 &"});
             i.putExtra("com.termux.RUN_COMMAND_WORKDIR", "/data/data/com.termux/files/home");
             i.putExtra("com.termux.RUN_COMMAND_BACKGROUND", true);
             try {

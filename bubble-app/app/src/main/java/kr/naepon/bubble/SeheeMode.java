@@ -21,6 +21,7 @@ import java.util.Locale;
  * ON : ① 개발자 모드·무선 디버깅을 켜고, USB 디버깅은 끄기 전 값으로 되돌린다
  *      ② Termux 에 「mode=on, 폰 프로그램 켬」을 시킨다(폰 프로그램이 켜지면 되살리기 예약도 다시 건다)
  *      ③ Shizuku 는 스스로 안 뜰 수 있어서, 화면에서 누른 경우엔 Shizuku 앱을 열어 「시작」 한 번을 받는다.
+ * v0.8.1: pkill -f 무늬가 bash -c 명령 자기 자신까지 잡아 죽여 켜기가 안 되던 것 — 무늬를 [n]aepon… 으로, 켜는 경로도 ${A}.py 로 써서 명령 줄에 그 글자가 안 나오게. Watchdog 도 같은 버그.
  * 설정을 바꾸려면 이 앱에 WRITE_SECURE_SETTINGS 가 있어야 한다(폰 프로그램 1.7.6 이 설치할 때 pm grant 로 준다).
  * 없으면 설정은 건드리지 않고 폰 프로그램만 끄고 켠다.
  */
@@ -49,7 +50,7 @@ final class SeheeMode {
         e.apply();
         termux(c, "mkdir -p ~/.naepon-sehee; echo off > ~/.naepon-sehee/mode; "
                 + "termux-job-scheduler --cancel --job-id 47711 >/dev/null 2>&1; "
-                + "pkill -f naepon-sehee/agent.py; termux-wake-unlock");
+                + "pkill -f '[n]aepon-sehee/agent.py'; termux-wake-unlock");
         log(c, "OFF: 폰 프로그램 끄기 부탁");
         if (!canWrite(c)) {
             log(c, "OFF: 설정 바꿀 권한 없음 — 개발자 모드는 그대로");
@@ -82,7 +83,7 @@ final class SeheeMode {
             log(c, "ON: 설정 바꿀 권한 없음");
         }
         termux(c, "mkdir -p ~/.naepon-sehee; echo on > ~/.naepon-sehee/mode; termux-wake-lock; "
-                + "pkill -f naepon-sehee/agent.py; nohup python ~/.naepon-sehee/agent.py >/dev/null 2>&1 &");
+                + "pkill -f '[n]aepon-sehee/agent.py'; A=$HOME/.naepon-sehee/agent; nohup python ${A}.py >/dev/null 2>&1 &");
         log(c, "ON: 폰 프로그램 켜기 부탁");
         if (fromScreen) {
             Intent si = c.getPackageManager().getLaunchIntentForPackage(SHIZUKU);

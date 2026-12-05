@@ -1,4 +1,4 @@
-# 내폰에세희 말풍선 v0.8 (2026-12-03, 미구엘)
+# 내폰에세희 말풍선 v0.8.1 (2026-12-03, 미구엘)
 
 누가 폰을 쓰는 중인지 화면 위에 동그란 얼굴로 보여 주는 작은 앱. 보스 요청(12-03 10:31).
 
@@ -18,6 +18,7 @@ am start-foreground-service -n kr.naepon.bubble/.BubbleService -a kr.naepon.bubb
 보스 깃허브에 비공개 저장소 하나 → 이 폴더 올리기 → Actions 가 app-debug.apk 를 만든다 → 폰에 설치 → 앱 한 번 열어 「다른 앱 위에 표시」 허용.
 
 ## 변경 기록
+- v0.8.1 (2026-12-05 11:10): 켜기가 폰 프로그램을 못 켜던 버그 — Termux 에 시키는 bash -c 명령의 `pkill -f naepon-sehee/agent.py` 가 그 명령 줄 자신도 잡아 죽였다. 무늬를 `[n]aepon-sehee/agent.py` 로. Watchdog 다시 켜기도 같은 버그였다(그래서 감시가 한 번도 못 살렸음).
 - v0.8 (2026-12-05 11:05): 세희 끄기·켜기(보스 10:53 「원버튼으로 세희를 아예 끈 버전 폰과 킨 버전 폰」). 앱 화면 버튼 둘 + 빠른 설정 타일 「세희」.
   OFF = Termux 에 mode=off·되살리기 예약 내림·폰 프로그램 끔 → 무선 디버깅·USB 디버깅·개발자 모드 끔(전 값 기억). ON = 개발자 모드·무선 디버깅 켬(USB 디버깅은 전 값) → 폰 프로그램 켬 → Shizuku 화면 열어 「시작」 한 번.
   설정을 만지려면 WRITE_SECURE_SETTINGS(폰 프로그램 1.7.6 이 설치 때 pm grant). OFF 동안 Watchdog 도 쉰다. 기록은 files/mode.log.
