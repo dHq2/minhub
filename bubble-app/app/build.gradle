@@ -6,8 +6,8 @@ android {
         applicationId 'kr.naepon.bubble'
         minSdk 29
         targetSdk 35
-        versionCode 7
-        versionName '0.7'
+        versionCode 8
+        versionName '0.8'
     }
     // v0.3: 빌드마다 서명 열쇠가 바뀌면 폰에서 업데이트가 막힌다(INSTALL_FAILED_UPDATE_INCOMPATIBLE, 12-03 11:46).
     //       저장소에 고정 디버그 열쇠를 두고 늘 같은 열쇠로 서명한다(공개용 디버그 열쇠라 비밀 아님).

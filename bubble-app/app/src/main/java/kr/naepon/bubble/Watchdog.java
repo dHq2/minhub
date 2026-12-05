@@ -34,6 +34,11 @@ class Watchdog implements Runnable {
     public void run() {
         try { Thread.sleep(90_000); } catch (InterruptedException ignored) { }   // 막 켜졌을 땐 폰 프로그램도 켜지는 중
         while (!stop) {
+            if (!SeheeMode.isOn(ctx)) {   // v0.8: 세희 OFF 면 감시도 쉰다(다시 켜지 않게)
+                misses = 0;
+                try { Thread.sleep(60_000); } catch (InterruptedException ignored) { }
+                continue;
+            }
             if (alive()) {
                 if (misses >= 2) log("다시 살아 있음");
                 misses = 0;

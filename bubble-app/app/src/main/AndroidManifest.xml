@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 내폰에세희 말풍선 v0.6(카톡 알림 속 읽기·폰 프로그램 감시) · v0.5(카톡 화면 읽기) · v0.2(빠른 글자 넣기): 누가 폰을 쓰는 중인지 화면 위 동그란 얼굴로 보여 주고, 눌러서 멈춰/계속을 고른다. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- 내폰에세희 말풍선 v0.8(세희 끄기·켜기 버튼·타일) · v0.6(카톡 알림 속 읽기·폰 프로그램 감시) · v0.5(카톡 화면 읽기) · v0.2(빠른 글자 넣기): 누가 폰을 쓰는 중인지 화면 위 동그란 얼굴로 보여 주고, 눌러서 멈춰/계속을 고른다. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
@@ -8,7 +9,9 @@
     <!-- v0.6: 폰 프로그램 감시 — 127.0.0.1 로 두드려 보고(INTERNET), 죽었으면 Termux 에 다시 켜기를 시킨다 -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
-    <queries><package android:name="com.termux" /></queries>
+    <queries><package android:name="com.termux" /><package android:name="moe.shizuku.privileged.api" /></queries>
+    <!-- v0.8: 세희 끄기·켜기 — 개발자 모드·디버깅 설정을 바꾼다. 폰 프로그램 1.7.6 이 설치할 때 pm grant 로 준다. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
     <application android:label="@string/app_name" android:icon="@drawable/face_sera" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
@@ -38,6 +41,15 @@
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/kakao_reader" />
+        </service>
+        <!-- v0.8: 빠른 설정 타일 「세희」 — 한 번 톡: ON ↔ OFF -->
+        <service android:name=".SeheeTile" android:exported="true"
+            android:label="세희" android:icon="@drawable/ic_tile_sehee"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
         </service>
     </application>
 </manifest>
